@@ -1,0 +1,14 @@
+{
+    "name": "ystrategy/erp-cacambas",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "git@github.com:PedroRuama/core-erp-cacambas.git"
+        }
+    ],
+    "require": {
+        "erpcacambas/core-erp": "dev-main"
+    }
+
+    
+}

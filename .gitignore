@@ -1,0 +1,15 @@
+conexao.php
+conexao_pdo.php
+.#*
+bkp/*
+BD/
+auth/CORA/PROD/certificate.pem
+auth/CORA/PROD/private-key.key
+auth/CORA/STAGE/certificate.pem
+auth/CORA/STAGE/private-key.key
+vendor/
+.env
+notes.txt
+consultas_anotacoes.sql
+src/auth/
+node_modules

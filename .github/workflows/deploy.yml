@@ -1,0 +1,40 @@
+name: Deploy Hostinger (Build & FTP)
+
+on:
+  push:
+    branches: [ "main" ]
+  # Escuta o grito do repositório Core
+  repository_dispatch:
+    types: [update-core]
+
+jobs:
+  deploy:
+    name: Build Composer e Deploy FTP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP no GitHub Actions
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2' # Mude se o seu Hostinger usar outra versão
+
+      - name: Autorizar acesso ao Core Privado
+        # Ensina o Composer a usar o seu Token para poder baixar o Core privado
+        run: composer config github-oauth.github.com ${{ secrets.PAT_GITHUB }}
+
+      - name: Instalar/Atualizar Dependências do Core
+        # Roda o update apenas no seu pacote para puxar a versão dev-main mais recente
+        run: composer update erpcacambas/core-erp --no-dev --optimize-autoloader
+
+      - name: Enviar para Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          # Atenção: No Hostinger, o diretório raiz web geralmente é public_html/ ou htdocs/
+          server-dir: ./erpcacambas/
+          timeout: 600000
